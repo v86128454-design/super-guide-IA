@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar IA</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        header { background-color: #007bff; color: white; padding: 20px; text-align: center; }
+        nav { background-color: #333; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; }
+        main { padding: 20px; max-width: 1200px; margin: auto; }
+        form { max-width: 600px; margin: auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px; }
+        button:hover { background-color: #218838; }
+        #mensaje { margin-top: 15px; font-weight: bold; }
+        .nota { margin-top: 10px; font-size: 14px; color: #666; text-align: center; }
+        footer { background-color: #333; color: white; text-align: center; padding: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Enviar Tu Propia IA</h1>
+        <p>¿Tienes una IA para agregar? Envía detalles y la incluiremos en la lista.</p>
+    </header>
+    
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="IAs de texto.html">Texto</a>
+        <a href="IAs de imagen.html">Imagen</a>
+        <a href="IAs de audio.html">Audio</a>
+        <a href="IAs de codigo.html">Código</a>
+        <a href="IAs de video.html">Video</a>
+        <a href="otros.html">Otros</a>
+        <a href="contactos.html">Enviar IA</a>
+    </nav>
+    
+    <main>
+        <form id="formulario" action="TU_ENDPOINT_REAL_AQUI" method="POST">  <!-- Reemplaza con tu endpoint real de Formspree -->
+            <label for="nombre">Nombre de la IA:</label>
+            <input type="text" id="nombre" name="Nombre de la IA" required>
+            
+            <label for="categoria">Categoría (Texto, Imagen, etc.):</label>
+            <input type="text" id="categoria" name="Categoría" required>
+            
+            <label for="gratis">¿Es gratis? (Sí/No):</label>
+            <input type="text" id="gratis" name="¿Gratis?" required>
+            
+            <label for="costo">Costo:</label>
+            <input type="text" id="costo" name="Costo" placeholder="Ej: $10/mes">
+            
+            <label for="uso">Para qué se usa:</label>
+            <textarea id="uso" name="Uso" rows="3" required></textarea>
+            
+            <label for="enlace">Enlace para acceder:</label>
+            <input type="url" id="enlace" name="Enlace" required>
+            
+            <label for="email">Tu Email (para contacto):</label>
+            <input type="email" id="email" name="Tu Email" required>
+            
+            <button type="submit">Enviar Sugerencia</button>
+            <div id="mensaje"></div>
+            <p class="nota">Si no te deja enviar tu formulario, contáctanos por el correo de abajo.</p>
+            <p class="nota">Si conoces otras envianos y la agrgamos.</p>
+        </form>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Directorio de IAs. Contacto: v86128454@gmail.com</p>
+    </footer>
+    
+    <script>
+        document.getElementById('formulario').addEventListener('submit', function(e) {
+            e.preventDefault();  // Evita envío inmediato
+            const formData = new FormData(this);
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('mensaje').innerHTML = '<span style="color: green;">¡Enviado con éxito! Gracias.</span>';
+                    this.reset();  // Limpia el formulario
+                } else {
+                    throw new Error('Error en el envío');
+                }
+            })
+            .catch(error => {
+                document.getElementById('mensaje').innerHTML = '<span style="color: red;">Error: ' + error.message + '. Verifica tu conexión.</span>';
+            });
+        });
+    </script>
+</body>
+</html>
